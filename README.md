@@ -9,7 +9,8 @@ basins, Buenos Aires Province, Argentina.
 > Matanza-Riachuelo and Reconquista basins (Buenos Aires Province, Argentina).
 > *Cuadernos de Investigación Geográfica*. https://doi.org/10.18172/cig.7664
 
-Archived release: Zenodo, version 1.0.0 (the DOI is listed on the release page of this repository).
+Archived release: Zenodo, version 1.0.0, https://doi.org/10.5281/zenodo.25306704
+(all versions: https://doi.org/10.5281/zenodo.25306703).
 
 ---
 
