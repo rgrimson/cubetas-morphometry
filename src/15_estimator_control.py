@@ -16,8 +16,8 @@ on without reproducing:
      consistency correlates with body size while the fixed ring's does not.
 
   B. ELONGATION AGAINST CONSISTENCY (Section 4.4)
-     Whether cubetas sitting in a well-defined cañada are more elongated than
-     those on open flats. They are not: the cañada sets the direction of
+     Whether cubetas sitting in a well-defined shallow valley are more elongated than
+     those on open flats. They are not: the shallow valley sets the direction of
      elongation but not its degree.
 
   C. FERET DEPLETION NEAR THE GRID AXES (Appendix A.3)
@@ -27,11 +27,21 @@ on without reproducing:
      zone is wider for bodies with fewer pixels, which is why the modality
      decision is taken on the second-moment axis instead.
 
+  D. RING RADII (Appendix A.4)
+     The fixed radii of 200 and 300 m were set once, at the median sampling
+     distance of the scaled ring, and not tuned. The same field sampled on other
+     fixed rings (150-250, 250-350, 300-400 and 400-500 m, and single radii of
+     200 and 300 m) shows whether the result depends on that choice: for each
+     ring, the correlation between local consistency and rectangle length, and
+     the agreement by quartile of consistency against its permutation null.
+
 Inputs : data/tensor_cubetas.gpkg   (both ring variants and the centroid reading)
+         data/tensor_ring_radii.csv.gz  (the field on each ring of part D)
          results/morphometry.csv
 Outputs: results/coupling_estimator_control.csv
          results/coupling_elongation.csv
          results/grid_depletion.csv
+         results/ring_radii_sensitivity.csv
 
 Project: cubetas-morphometry | Python 3.11
 """
@@ -49,6 +59,8 @@ from lib import config as cfg
 OUT_QUART = cfg.RESULTS / "coupling_estimator_control.csv"
 OUT_ELONG = cfg.RESULTS / "coupling_elongation.csv"
 OUT_GRID  = cfg.RESULTS / "grid_depletion.csv"
+OUT_RADII = cfg.RESULTS / "ring_radii_sensitivity.csv"
+RADII_CSV = cfg.DATA / "tensor_ring_radii.csv.gz"
 
 # orientation estimators compared
 THETAS = {"moments": "theta_mom_geo", "feret": "theta_feret_geo"}
@@ -229,6 +241,39 @@ def part_grid(d):
     return out
 
 
+# ------------------------------------------------------------ D. ring radii
+def part_radii(d):
+    """The coupling of Section 4.4 on every ring of RADII_CSV, pooled census,
+    second-moment axis, with the permutation null of 09_coupling.py."""
+    r = pd.read_csv(RADII_CSV)
+    rng = np.random.default_rng(cfg.PERM_SEED)
+    rows = []
+    for ring, g in r.groupby("radii_m", sort=False):
+        g = g.merge(d[[cfg.ID_FIELD, "theta_mom_geo", "a_m", "S_ha"]], on=cfg.ID_FIELD,
+                    how="inner", validate="1:1")
+        v = g.dropna(subset=["az_ring", "ring_consistency"])
+        row = dict(radii_m=ring, n=len(v),
+                   lost_pct=round(100 * (1 - len(v) / len(g)), 1),
+                   rho_consistency_length=round(
+                       v.ring_consistency.corr(v.a_m, method="spearman"), 4))
+        q = pd.qcut(v.ring_consistency, 4, labels=False, duplicates="drop")
+        row["S_med_Q1"] = round(float(v.S_ha[q == 0].median()), 3)
+        row["S_med_Q4"] = round(float(v.S_ha[q == q.max()].median()), 3)
+        for qi in range(4):
+            s = v[q == qi]
+            tc, tv = s.theta_mom_geo.values, s.az_ring.values
+            null = [align_R(tc, rng.permutation(tv)) for _ in range(cfg.N_PERM)]
+            row[f"R_Q{qi+1}"] = round(align_R(tc, tv), 4)
+            row[f"perm_p95_Q{qi+1}"] = round(float(np.percentile(null, 95)), 4)
+        rows.append(row)
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT_RADII, index=False)
+    print(f"\n[ok] {OUT_RADII.name}  ({len(out)} rows)")
+    print(out[["radii_m", "n", "lost_pct", "rho_consistency_length",
+               "R_Q1", "R_Q2", "R_Q3", "R_Q4"]].to_string(index=False))
+    return out
+
+
 # ------------------------------------------------------- numbers of A.4
 def appendix_numbers(d):
     print("\n" + "=" * 74)
@@ -262,6 +307,7 @@ def main():
     part_quartiles(d)
     part_elongation(d)
     part_grid(d)
+    part_radii(d)
     appendix_numbers(d)
 
 

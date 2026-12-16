@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-07_drainage.py   (manuscript Figure 4, Section 4.3)
-Are cubetas tied to the LOW-ORDER drainage (headwater cañadas) and away from the
+07_drainage.py   (manuscript Figure 5, Section 4.3)
+Are cubetas tied to the LOW-ORDER drainage (headwater shallow valleys) and away from the
 larger collectors? Distance from each cubeta to the drainage network PRUNED to
 channels of contributing area >= X, across an increasing series of thresholds X.
 
@@ -24,7 +24,7 @@ CONTRIBUTING AREA (area de aporte), never "caudal"/discharge — drainage area (
 not a modelled discharge.
 
 Inputs : data/channel_points.csv, data/cubetas.gpkg, data/control_points.gpkg
-Outputs: results/drainage.csv, figures/Figure_4.{png,pdf}
+Outputs: results/drainage.csv, figures/Figure_5.{png,pdf}
 Project: cubetas-morphometry | Python 3.11
 """
 import numpy as np
@@ -163,9 +163,9 @@ def main():
                  xycoords="axes fraction", fontsize=9)
     axB.legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    cfg.save_figure(fig, "Figure_4")
+    cfg.save_figure(fig, "Figure_5")
     plt.close(fig)
-    print("[ok] figures/Figure_4.png (+ .pdf)")
+    print("[ok] figures/Figure_5.png (+ .pdf)")
 
 
 if __name__ == "__main__":

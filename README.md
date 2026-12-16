@@ -7,9 +7,9 @@ basins, Buenos Aires Province, Argentina.
 > Grimson, R., Migone, L., González Trilla, G., Schivo, F. (2026). Morphometric
 > characterisation and spatial organisation of cubeta wetlands in the upper
 > Matanza-Riachuelo and Reconquista basins (Buenos Aires Province, Argentina).
-> Submitted to *Cuadernos de Investigación Geográfica*. 
+> *Cuadernos de Investigación Geográfica*. https://doi.org/10.18172/cig.7664
 
-Archived release: [Zenodo DOI to be assigned]
+Archived release: Zenodo, version 1.0.0 (the DOI is listed on the release page of this repository).
 
 ---
 
@@ -53,19 +53,19 @@ another.
 | `01_morphometry.py` | `morphometry.csv`, `morphometry_summary.csv`, `data/cubetas_morphometry.gpkg` | Table 1, and every later script |
 | `02_orientation.py` | `orientation_R.csv` | Table 2, Section 4.2 |
 | `03_modality.py` | `TableA1_modality.csv` | Table A1, Appendix A.1 and A.2 |
-| `04_ripley.py` | `ripley_L.csv`, **Figure 8** | Section 4.5 |
+| `04_ripley.py` | `ripley_L.csv`, **Figure 9** | Section 4.5 |
 | `05_ripley_inhom.py` | `ripley_inhom.csv` | Section 4.5 |
 | `06_slope_position.py` | `topographic_position.csv` | Sections 4.3 and 4.5 |
-| `07_drainage.py` | `drainage.csv`, **Figure 4** | Section 4.3 |
+| `07_drainage.py` | `drainage.csv`, **Figure 5** | Section 4.3 |
 | `08_size_dependence.py` | `size_dependence.csv`, **Figure A1** | Appendix A.5 |
-| `09_coupling.py` | `valley_coupling.csv`, **Figure 7** | Section 4.4 |
-| `12_fig3_area_distribution.py` | `area_distribution.csv`, **Figure 3** | Section 4.1 |
-| `13_fig5_rosarios.py` | **Figure 5** | Section 4.4 |
-| `14_fig6_roses.py` | **Figure 6** | Section 4.4 |
-| `15_estimator_control.py` | `coupling_estimator_control.csv`, `coupling_elongation.csv`, `grid_depletion.csv` | Appendices A.3 and A.4 |
+| `09_coupling.py` | `valley_coupling.csv`, **Figure 8** | Section 4.4 |
+| `12_fig4_area_distribution.py` | `area_distribution.csv`, **Figure 4** | Section 4.1 |
+| `13_fig6_rosarios.py` | **Figure 6** | Section 4.4 |
+| `14_fig7_roses.py` | **Figure 7** | Section 4.4 |
+| `15_estimator_control.py` | `coupling_estimator_control.csv`, `coupling_elongation.csv`, `grid_depletion.csv`, `ring_radii_sensitivity.csv` | Appendices A.3 and A.4 |
 
-Figures 1 and 2 are not produced by the pipeline; both are included in
-`figures/` and both are explained under *What is not distributed*.
+Figures 1 to 3 are not produced by the pipeline; all three are included in
+`figures/` and explained under *What is not distributed*.
 
 ### Verification
 
@@ -77,7 +77,7 @@ python check_references.py    # broken references, without running anything
 ```
 
 `verify_numbers.py` names the section of the paper where each number appears, so
-a mismatch points at the sentence to revise. It checks 74 quantities and should
+a mismatch points at the sentence to revise. It checks 75 quantities and should
 report none failed.
 
 ---
@@ -109,9 +109,9 @@ out of the elevation model, and sampled on a ring of 24 points at fixed radii of
 
 | Column | What it is |
 |---|---|
-| `az_canada` | Orientation of the field. **This is the field the paper uses** |
-| `coh` | Tensor coherence averaged over the ring. The 0.3 threshold that retains 95 % of the census applies to this, and to the θV rose of Figure 6 |
-| `ring_consistency` | Axial resultant of the 24 ring azimuths. **A different quantity from `coh`**: this is the local consistency that stratifies Figure 7 |
+| `az_canada` | Orientation of the field. **This is the field the paper uses**. The column name keeps the local term *cañada*, which the paper renders as *shallow valley* |
+| `coh` | Tensor coherence averaged over the ring. The 0.3 threshold that retains 95 % of the census applies to this, and to the θV rose of Figure 7 |
+| `ring_consistency` | Axial resultant of the 24 ring azimuths. **A different quantity from `coh`**: this is the local consistency that stratifies Figure 8 |
 | `n_valid_fixed` | How many of the 24 ring points carried valid data |
 | `az_scaled_ring`, `coh_scaled_ring`, `scaled_consistency`, `n_valid_scaled` | The same quantities on a ring scaled to body size. A control: Appendix A.4 shows it confounds sampling distance with size (Spearman ρ = −0.556 against −0.021 for the fixed ring) and discards it |
 | `az_centroid_unmasked`, `coh_centroid_unmasked` | Reading at the cubeta centroid, without masking. A control: it inflates the agreement with cubeta orientation by roughly half in the largest size class |
@@ -131,8 +131,12 @@ against an explicit null.
 
 ## Figures
 
-The nine figures of the paper are `figures/Figure_1` to `Figure_8` and
-`Figure_A1`, as PNG and PDF.
+The ten figures of the paper are `figures/Figure_1` to `Figure_9` and
+`Figure_A1`, as PNG and PDF. They are the files published with the article.
+Re-running the pipeline with current library versions redraws Figures 4 to 9
+and A1 with the same content, up to minor rendering differences (fonts, margins,
+axis labels that newer versions of the plotting libraries add to the inset of
+Figure 6).
 
 Three further figures are written by the pipeline and are **not** figures of the
 paper. They are diagnostics, kept because they make the corresponding CSV
@@ -154,7 +158,7 @@ RRB) are the property of ACUMAR (Matanza-Riachuelo basin authority) and COMIREC
 shared: slope and topographic position sampled at cubetas and at control points,
 the channel points with their contributing area, the valley orientation field and
 its coherence at each cubeta, and two crops of the topographic position index for
-the panels of Figure 5. Requests for the original DEMs should be addressed to the
+the panels of Figure 6. Requests for the original DEMs should be addressed to the
 corresponding agency.
 
 **The intermediate rasters** from which those terrain covariates were sampled,
@@ -172,7 +176,13 @@ Catalogue). None of that is research data, and reproducing the map requires all 
 it, so the script that renders the figure lives outside this repository. The
 rendered figure is included in `figures/`.
 
-**Figure 2 is a schematic.** Nothing in it is measured from data: it illustrates
+**Figure 2 combines drone photographs and the LiDAR terrain model.** The
+photographs were taken by the authors during field campaigns in the RRB and the
+MRB; the relief panels are drawn from the 1 m LiDAR model of the RRB, which is
+not distributed (see above). The figure is included in `figures/`; the script
+that assembles it needs both sources, so it lives outside this repository.
+
+**Figure 3 is a schematic.** Nothing in it is measured from data: it illustrates
 the definitions of the three directional signals on three idealised cubetas, and
 it was drawn by hand rather than generated from the repository. It is included in
 `figures/` like the rest.
@@ -192,11 +202,12 @@ every file in `data/` remains traceable.
 | `area_de_estudio.gpkg` | Basin outlines, non-urban analysis windows, and the drainage divide with the Salado basin |
 | `cubetas_morphometry.gpkg` | Regenerated by `01_morphometry.py` |
 | `tensor_cubetas.gpkg` | Structure tensor of the smoothed LiDAR relief, cubetas masked out, plus the ring and centroid controls of Appendix A.4 |
+| `tensor_ring_radii.csv.gz` | The same field sampled on other fixed rings (150–250, 250–350, 300–400 and 400–500 m, and single radii of 200 and 300 m), for the radius check of Appendix A.4; the 200–300 m ring reproduces `tensor_cubetas.gpkg` |
 | `control_points.gpkg` | 10,000 random points per basin inside the non-urban window, carrying the same terrain covariates as the cubetas |
 | `covariates_cubetas.csv` | Slope and topographic position sampled at each cubeta from the LiDAR DEMs |
 | `channel_points.csv.gz` | Flow accumulation on the LiDAR DEM (Migone et al. 2026a), pruned to a contributing area of at least 0.2 km², the smallest threshold the analysis evaluates |
-| `tpi_fig5.tif` | Topographic position index, 500 m radius, cropped to the detail window of Figure 5 |
-| `tpi_rrb_inset.tif` | The same index over the whole RRB, resampled to 200 m, for the locator inset of Figure 5 |
+| `tpi_fig6.tif` | Topographic position index, 500 m radius, cropped to the detail window of Figure 6 |
+| `tpi_rrb_inset.tif` | The same index over the whole RRB, resampled to 200 m, for the locator inset of Figure 6 |
 
 ---
 

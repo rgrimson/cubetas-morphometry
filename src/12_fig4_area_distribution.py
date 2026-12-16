@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-12_fig3_area_distribution.py   (manuscript Figure 3)
+12_fig4_area_distribution.py   (manuscript Figure 4)
 Distribution of cubeta surface area (S, ha) in both basins (CMR, CRR).
 
 Density histograms on a logarithmic area axis with KDE curves and each basin's
@@ -14,7 +14,7 @@ consistent with the frozen analysis dataset (n by basin as in the inventory).
 No burned-in title: the caption goes in the manuscript.
 
 Inputs : data/cubetas.gpkg
-Outputs: results/area_distribution.csv, figures/Figure_3.{png,pdf}
+Outputs: results/area_distribution.csv, figures/Figure_4.{png,pdf}
 Project: cubetas-morphometry | Python 3.11
 """
 import numpy as np
@@ -86,9 +86,9 @@ def main():
 
 
     fig.tight_layout()
-    cfg.save_figure(fig, "Figure_3")
+    cfg.save_figure(fig, "Figure_4")
     plt.close(fig)
-    print("[ok] figures/Figure_3.png (+ .pdf)")
+    print("[ok] figures/Figure_4.png (+ .pdf)")
 
 
 if __name__ == "__main__":

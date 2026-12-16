@@ -12,7 +12,7 @@ cannot be read off a table directly, such as the consecutive-radius runs of the
 Ripley curve or the crossover of the drainage curve, are recomputed here from the
 published series.
 
-The reference values below are those of the submitted manuscript. If a check
+The reference values below are those of the published article. If a check
 fails, either the pipeline changed or the manuscript is out of date; the printed
 line says which sentence to look at.
 
@@ -160,7 +160,7 @@ if "model_aic" in mo.columns:
           f"of {len(mo)} (Appendix A.1 says 8 of 12)")
 
 # ---------------------------------------------------------- coupling
-print("\n-- Section 4.4 and Figure 7, cubeta-cañada coupling")
+print("\n-- Section 4.4 and Figure 8, cubeta-valley coupling")
 v = pd.read_csv(RES / "valley_coupling.csv")
 q = v[(v.group == "ALL/all") & (v.estimator == "moments")
       & (v.kind == "consistency_quartile")]
@@ -259,6 +259,18 @@ if el.exists():
     good = abs(lo + 0.07) < 0.01 and abs(hi - 0.12) < 0.01
     print(f"  {'OK ' if good else 'NO '} 4.4            elongation RBC, fixed ring"
           f"{'':18s} paper -0.07 to +0.12   repo {lo:+.3f} to {hi:+.3f}")
+    ok, fail = (ok + 1, fail) if good else (ok, fail + 1)
+
+rr = RES / "ring_radii_sensitivity.csv"
+if rr.exists():
+    t = pd.read_csv(rr, dtype={"radii_m": str})
+    t = t[t.radii_m.isin(["150-250", "200-300", "250-350", "300-400", "200", "300"])]
+    rho = float(t.rho_consistency_length.abs().max())
+    q = t[["R_Q1", "R_Q2", "R_Q3", "R_Q4"]].values
+    rises = bool((q[:, 3] > q[:, 0]).all() and (q[:, 3] > t.perm_p95_Q4.values).all())
+    good = rho < 0.05 and rises
+    print(f"  {'OK ' if good else 'NO '} A.4            radii 150-400 m: |rho| < 0.05, rises Q1->Q4"
+          f"   repo max |rho| {rho:.3f}, rises {rises}")
     ok, fail = (ok + 1, fail) if good else (ok, fail + 1)
 
 # ----------------------------------------------------------- summary

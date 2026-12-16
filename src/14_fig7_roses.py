@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-14_fig6_roses.py   (manuscript Figure 6)
+14_fig7_roses.py   (manuscript Figure 7)
 
 The three axial directional signals of the paper, side by side, per basin:
 
@@ -20,7 +20,7 @@ The three axial directional signals of the paper, side by side, per basin:
 The three are independent: theta_V is read with the cubetas masked out of the
 elevation model, theta_N is purely geometric, theta_C is the shape of the body.
 The panels go from the landform outwards to the terrain, the order used in
-Section 3.5 and in Figure 2.
+Section 3.5 and in Figure 3.
 
 All are axial (0-180) and are shown as mirrored roses (10-degree sectors) with
 a common radial scale per basin, so the three can be compared visually.
@@ -29,7 +29,7 @@ in the manuscript), consistent with the other figures.
 
 Inputs : data/cubetas.gpkg, data/tensor_cubetas.gpkg,
          results/morphometry.csv
-Output : figures/Figure_6[_RRB].{png,pdf}
+Output : figures/Figure_7[_RRB].{png,pdf}
 Project: cubetas-morphometry | Python 3.11 | geopandas, pandas, scipy, matplotlib
 """
 import sys
@@ -51,7 +51,7 @@ THETA_C      = "theta_mom_geo"      # second-moment axis; see Appendix A.3
 
 COH_MIN   = cfg.CONSISTENCY_TH   # ring-averaged tensor coherence; retains 95 %
                                  # of the census. NOT ring_consistency, which is
-                                 # the axial resultant used to stratify Figure 7.
+                                 # the axial resultant used to stratify Figure 8.
 SECTOR    = 10           # rose sector width (degrees)
 SHOW_MEAN = True         # thin axial line at the circular mean
 
@@ -59,11 +59,11 @@ SHOW_MEAN = True         # thin axial line at the circular mean
 # e.g. ["CRR"] for an RRB-only 1x2 version. Layout adapts automatically.
 PLOT_BASINS = ["CRR"]
 
-# Paul Tol scheme, colourblind-safe, shared with Figure 2 through config so
+# Paul Tol scheme, colourblind-safe, shared with Figure 3 through config so
 # the same signal is the same colour in both figures.
 COL_CUBETA = cfg.SIGNAL_COLORS["theta_C"]
 COL_VECINA = cfg.SIGNAL_COLORS["theta_N"]
-COL_CANADA = cfg.SIGNAL_COLORS["theta_V"]
+COL_VALLEY = cfg.SIGNAL_COLORS["theta_V"]
 
 FIG_DIR = getattr(cfg, "FIGURES", cfg.BASE / "figures")
 
@@ -153,7 +153,7 @@ def main():
         draw_rose(axes[r, 1], az_nn, COL_VECINA, ymax,
                   f"({next(panel)}) {lab} — cubeta alignment " + r"($\theta_N$)",
                   f"n = {len(az_nn)} · mean {m_n:.0f}° · R = {R_n:.2f}")
-        draw_rose(axes[r, 2], az_can, COL_CANADA, ymax,
+        draw_rose(axes[r, 2], az_can, COL_VALLEY, ymax,
                   f"({next(panel)}) {lab} — valley orientation field " + r"($\theta_V$)",
                   f"n = {len(az_can)} · mean {m_c:.0f}° · R = {R_c:.2f}")
 
@@ -165,10 +165,10 @@ def main():
     suffix = "" if len(basins) == len(cfg.BASINS) else "_" + "_".join(
         cfg.basin_label(b) for b in basins)
     for ext in ("png", "pdf"):
-        fig.savefig(FIG_DIR / f"Figure_6.{ext}", dpi=300,
+        fig.savefig(FIG_DIR / f"Figure_7.{ext}", dpi=300,
                     bbox_inches="tight")
     plt.close(fig)
-    print(f"\n[ok] {FIG_DIR / f'Figure_6.png'} (+ .pdf)")
+    print(f"\n[ok] {FIG_DIR / f'Figure_7.png'} (+ .pdf)")
 
 
 if __name__ == "__main__":

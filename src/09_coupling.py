@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-09_coupling.py   (manuscript Figure 7, Section 4.4)
+09_coupling.py   (manuscript Figure 8, Section 4.4)
 
-Is each cubeta oriented along its own cañada? The three directional signals share
+Is each cubeta oriented along its own shallow valley? The three directional signals share
 a regional NNE axis, but sharing a mean direction does not imply agreeing body by
 body: two populations can have the same mean and be uncorrelated case by case. The
 question is therefore asked on the axial difference theta_C - theta_V, which
@@ -12,7 +12,7 @@ cancels the regional axis and retains only the local agreement.
 Null. The agreement is read against a permutation null, obtained by permuting
 theta_V among the cubetas OF EACH STRATUM. Permuting within the stratum is what
 makes the null conservative: for two independent axial signals the resultant of
-their difference converges to R_C * R_V, not to zero, so where the cañada is well
+their difference converges to R_C * R_V, not to zero, so where the shallow valley is well
 expressed and theta_V is more concentrated, agreement by chance is higher. The
 band rises with the quartile and the isotropy band does not, which is why the
 isotropy reference is anti-conservative here and is reported only for comparison.
@@ -22,14 +22,14 @@ sampled on a ring entirely outside each body (Appendix A.4), so the coupling
 cannot be an echo of the landforms being measured.
 
 No consistency threshold is applied. The threshold of cfg.CONSISTENCY_TH belongs
-to the descriptive summary of the field (Figure 6); here local consistency is the
+to the descriptive summary of the field (Figure 7); here local consistency is the
 stratifying variable, so filtering on it would remove the stratum that carries the
 result.
 
 Inputs : data/tensor_cubetas.gpkg        (az_canada, ring_consistency)
          data/cubetas_morphometry.gpkg   (theta_mom_geo, theta_feret_geo, S_ha, a_m)
 Outputs: results/valley_coupling.csv
-         figures/Figure_7.{png,pdf}
+         figures/Figure_8.{png,pdf}
 
 Run after the tensor layer has been produced (see prep/).
 Project: cubetas-morphometry | Python 3.11
@@ -45,12 +45,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import config as cfg
 
 OUT_CSV = cfg.RESULTS / "valley_coupling.csv"
-FIG_NAME = "Figure_7"
+FIG_NAME = "Figure_8"
 
 MIN_N = 50                      # a stratum below this is not evaluated
 QLABELS = ["Q1", "Q2", "Q3", "Q4"]
 
-# Panels of Figure 7: the pooled census and the smallest class, which is where a
+# Panels of Figure 8: the pooled census and the smallest class, which is where a
 # reader would suspect the gradient is really a size effect.
 FIG_CLASSES = ["all", "<1 ha"]
 FIG_BASINS = ["ALL", "CMR", "CRR"]

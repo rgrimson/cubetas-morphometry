@@ -45,8 +45,8 @@ CONTROL_LAYER = "control_points"
 CHANNELS_CSV  = DATA / "channel_points.csv.gz"   # channel points with their
                                                  # contributing area; gzip, read
                                                  # transparently by pandas
-TPI_FIG5_TIF  = DATA / "tpi_fig5.tif"              # TPI crop, background of Figure 5
-TPI_RRB_INSET = DATA / "tpi_rrb_inset.tif"         # coarse TPI for the Figure 5 inset
+TPI_FIG6_TIF  = DATA / "tpi_fig6.tif"              # TPI crop, background of Figure 6
+TPI_RRB_INSET = DATA / "tpi_rrb_inset.tif"         # coarse TPI for the Figure 6 inset
 COVARIATES_CSV = DATA / "covariates_cubetas.csv"   # slope and topographic
                                  # position sampled at each cubeta, baked
                                  # from the LiDAR DEMs (see prep/)

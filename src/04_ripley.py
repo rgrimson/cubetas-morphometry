@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-04_ripley.py   (manuscript Figure 8, Section 4.5)
+04_ripley.py   (manuscript Figure 9, Section 4.5)
 Ripley's L (homogeneous) for the cubeta point pattern, on the two non-urban windows
 built by intersecting the study-area layers:
 
@@ -18,7 +18,7 @@ first-order intensity (terrain control) from second-order interaction. That is t
 job of the inhomogeneous L (script 05).
 
 Inputs : data/cubetas.gpkg, data/area_de_estudio.gpkg
-Outputs: results/ripley_L.csv, figures/Figure_8.{png,pdf}
+Outputs: results/ripley_L.csv, figures/Figure_9.{png,pdf}
 Project: cubetas-morphometry | Python 3.11
 """
 import sys
@@ -156,9 +156,9 @@ def main():
     axes[0][0].set_ylabel("L(r) - r (m)", fontsize=12)
     axes[0][0].legend(fontsize=10, loc="lower left")
     fig.tight_layout()
-    cfg.save_figure(fig, "Figure_8")
+    cfg.save_figure(fig, "Figure_9")
     plt.close(fig)
-    print("[ok] figures/Figure_8.png (+ .pdf)")
+    print("[ok] figures/Figure_9.png (+ .pdf)")
 
 
 if __name__ == "__main__":

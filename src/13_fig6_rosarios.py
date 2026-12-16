@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-13_fig5_rosarios.py   (manuscript Figure 5)
+13_fig6_rosarios.py   (manuscript Figure 6)
 
 Bead-chain arrangements of cubetas ("rosarios de cubetas") in the RRB detail
-window: the CAÑADA ORIENTATION (structure tensor of the relief) drawn as a short
+window: the VALLEY ORIENTATION FIELD (structure tensor of the relief) drawn as a short
 axial segment at each cubeta centroid, optionally over a topographic-position (TPI)
-background that makes the cañadas visible as threads of negative TPI.
+background that makes the shallow valleys visible as threads of negative TPI.
 
 The orientation is NOT recomputed here: it is read from data/tensor_cubetas.gpkg
-(az_canada, coh) — the same product the Figure 6 roses use — and matched to each
+(az_canada, coh) — the same product the Figure 7 roses use — and matched to each
 cubeta centroid. A segment is drawn only where the tensor coherence exceeds COH_MIN
 (elsewhere the cubeta is shown as a bare ring).
 
 TPI BACKGROUND. The full raster is ACUMAR/COMIREC-derived from the LiDAR DEM and
-is not distributed, but two crops of it are: data/tpi_fig5.tif for the detail
+is not distributed, but two crops of it are: data/tpi_fig6.tif for the detail
 window and data/tpi_rrb_inset.tif, coarser, for the locator inset. The figure is
 therefore fully reproducible. If either file is missing, the corresponding panel
 is drawn without relief shading and the orientations are unaffected. The
 background needs `rasterio`.
 
 Inputs : data/cubetas.gpkg, data/tensor_cubetas.gpkg, data/area_de_estudio.gpkg
-         data/tpi_fig5.tif       (TPI of the detail window, 10 m, EPSG:32721)
+         data/tpi_fig6.tif       (TPI of the detail window, 10 m, EPSG:32721)
          data/tpi_rrb_inset.tif  (TPI of the whole basin, 200 m, locator inset)
-Output : figures/Figure_5.{png,pdf}
+Output : figures/Figure_6.{png,pdf}
 Project: cubetas-morphometry | Python 3.11
 """
 import sys
@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import config as cfg
 # Relief background: topographic position index, EPSG:32721, ACUMAR/COMIREC-derived.
 # Only the two crops below are distributed; the full raster is not.
-BG_RASTER   = cfg.TPI_FIG5_TIF       # detail window, 10 m, main map
+BG_RASTER   = cfg.TPI_FIG6_TIF       # detail window, 10 m, main map
 INSET_RASTER = cfg.TPI_RRB_INSET     # whole basin, 200 m, locator inset
 RASTER_EPSG = 32721
 
@@ -59,7 +59,7 @@ X0, Y0, X1, Y1 = 291597, 6145379, 298700, 6151641
 # background TPI — terrain-semantic colormap; TwoSlopeNorm pins neutral at TPI = 0
 BG_MIN, BG_MAX = -0.4, 0.3
 _TPI_STOPS = [
-    (0.00, "#0B3C49"),   # deep petrol   (deepest cañada / cubeta)
+    (0.00, "#0B3C49"),   # deep petrol   (deepest shallow valley / cubeta)
     (0.22, "#19617A"),   # petrol
     (0.38, "#6FA8B8"),   # light teal
     (0.48, "#D9E6E3"),   # pale aqua-gray
@@ -113,7 +113,7 @@ def main():
     cx, cy = cx_all[inside], cy_all[inside]
     area_ha = cub.geometry.area.values[inside] / 1e4
 
-    # --- cañada orientation & coherence per cubeta, from tensor_cubetas.gpkg ---
+    # --- valley orientation field & coherence per cubeta, from tensor_cubetas.gpkg ---
     ten = gpd.read_file(TENSOR_GPKG, layer=TENSOR_LAYER).to_crs(epsg=RASTER_EPSG)
     tbf = basin_field(ten) or "cuenca"
     ten = ten[ten[tbf] == "CRR"][["az_canada", "coh", "geometry"]]
@@ -261,10 +261,10 @@ def main():
     fig.tight_layout()
     cfg.ensure_dirs()
     for ext in ("png", "pdf"):
-        fig.savefig(cfg.FIGURES / f"Figure_5.{ext}", dpi=300,
+        fig.savefig(cfg.FIGURES / f"Figure_6.{ext}", dpi=300,
                     bbox_inches="tight")
     plt.close(fig)
-    print(f"\n[ok] {cfg.FIGURES / 'Figure_5.png'} (+ .pdf)")
+    print(f"\n[ok] {cfg.FIGURES / 'Figure_6.png'} (+ .pdf)")
 
 
 if __name__ == "__main__":
